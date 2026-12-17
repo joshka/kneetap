@@ -26,3 +26,9 @@ Read the convention that applies to the task:
 - That endpoint also merges every open PR below the target, so merge a stack from the bottom up.
 - A squash leaves the next PR's parent off `main`, so rebase the rest of the stack onto the new
   commit before merging it.
+
+## GitHub Actions
+
+- GitHub Actions are locked in `.github/workflows/actions.lock`. After changing any `uses:`, run
+  `gh actions-lock` and commit both files. See `docs/github-actions.md`. Never edit or delete the
+  lockfile by hand.
