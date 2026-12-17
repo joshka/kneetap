@@ -2,6 +2,11 @@
 
 [advisories]
 yanked = "deny"
+ignore = [
+  # humantime is unmaintained, with no known vulnerability. kneetap uses it directly to parse
+  # durations and format timestamps.
+  { id = "RUSTSEC-2026-0542", reason = "unmaintained only; remove when humantime is replaced" },
+]
 
 [licenses]
 allow = ["Apache-2.0", "BSD-3-Clause", "CDLA-Permissive-2.0", "ISC", "MIT", "Unicode-3.0", "Zlib"]
