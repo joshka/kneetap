@@ -54,6 +54,9 @@ jobs:
           command: release
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Crates released together depend on each other's new versions, which are always newer than
+          # the minimum age in .cargo/config.toml.
+          CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE: allow
       # A tag pushed with the workflow token doesn't start other workflows, but a dispatch does.
       - name: Start the release workflow on the new tag
         if: ${{ steps.release-plz.outputs.releases_created == 'true' }}
