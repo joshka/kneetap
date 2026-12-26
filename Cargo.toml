@@ -57,7 +57,7 @@ tower = { version = "0.5", default-features = false }
 tracing = { version = "0.1", default-features = false }
 tracing-appender = "0.2"
 tracing-subscriber = { version = "0.3", default-features = false }
-tungstenite = { version = "0.29", default-features = false }
+tungstenite = { version = "0.30", default-features = false }
 url = "2"
 vergen-gitcl = { version = "10", default-features = false, features = ["vcs_info"] }
 webpki-roots = "1"
