@@ -32,7 +32,7 @@ tracing-subscriber = { workspace = true, features = ["ansi", "env-filter", "fmt"
 privdrop.workspace = true
 
 [dev-dependencies]
-rcgen.workspace = true
+rcgen = { workspace = true, features = ["aws_lc_rs", "pem"] }
 rstest.workspace = true
 
 [build-dependencies]

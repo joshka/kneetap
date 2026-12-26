@@ -34,7 +34,7 @@ async fn with_health(status: u16) -> String {
 /// Changes what the kneetap health endpoint at `url` reports.
 async fn set_health(url: &str, status: u16) {
     // Plain reqwest in a test has no provider of its own, so a global one is fine here.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     reqwest::Client::new()
         .post(url)
         .header("content-type", "application/json")
