@@ -15,7 +15,7 @@ use rcgen::{
     KeyUsagePurpose, date_time_ymd,
 };
 use rstest::rstest;
-use rustls::crypto::ring;
+use rustls::crypto::aws_lc_rs;
 use rustls::pki_types::ServerName;
 use rustls::{ClientConfig, RootCertStore};
 use tempfile::TempDir;
@@ -224,7 +224,7 @@ async fn supplied_certificates_verify_against_their_authority() {
 async fn grpc_channel(address: SocketAddr, issuer: &Authority) -> Channel {
     let mut roots = RootCertStore::empty();
     roots.add(issuer.der().clone()).unwrap();
-    let mut config = ClientConfig::builder_with_provider(Arc::new(ring::default_provider()))
+    let mut config = ClientConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
         .with_safe_default_protocol_versions()
         .unwrap()
         .with_root_certificates(roots)
