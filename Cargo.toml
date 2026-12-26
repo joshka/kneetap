@@ -24,7 +24,7 @@ http-body = "1"
 http-body-util = "0.1"
 hyper = { version = "1", default-features = false }
 hyper-util = { version = "0.1", default-features = false }
-if-addrs = "0.15"
+if-addrs = "0.16"
 insta = "1"
 itertools = "0.15"
 kneetap-api = { path = "crates/kneetap-api", version = "0.1.2" }
