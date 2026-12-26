@@ -40,7 +40,7 @@ jobs:
         with:
           toolchain: stable
           targets: ${{ matrix.target }}
-      - uses: taiki-e/install-action@v2.90.19
+      - uses: taiki-e/install-action@v2.91.5
         if: runner.os == 'Linux'
         with:
           tool: cross
@@ -59,7 +59,7 @@ jobs:
           # Git Bash on Windows has sha256sum but no shasum, and older macOS has only shasum.
           if command -v sha256sum >/dev/null; then sum=(sha256sum); else sum=(shasum -a 256); fi
           "${sum[@]}" ./*.tar.gz > "SHA256SUMS-$TARGET"
-      - uses: anchore/sbom-action@v0.24.3
+      - uses: anchore/sbom-action@v0.24.4
         with:
           path: dist/package
           format: spdx-json
@@ -133,7 +133,7 @@ jobs:
           pattern: binaries-*
           path: dist
           merge-multiple: true
-      - uses: softprops/action-gh-release@v3.0.4
+      - uses: softprops/action-gh-release@v3.0.6
         with:
           tag_name: ${{ github.ref_name }}
           files: dist/*
